@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bentotui"
+version = "0.1.0"
+description = "Bentodoro-inspired Pomodoro timer TUI with customizable study/break durations and an interactive local activity heatmap."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "textual>=8.0.0",
+]
+
+[project.scripts]
+bentotui = "bentotui.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

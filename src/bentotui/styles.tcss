@@ -1,0 +1,638 @@
+/* Bentotui — Calibrated Bentodoro-Inspired Bento Grid Stylesheet */
+
+Screen {
+    background: $background;
+    color: $foreground;
+    layout: vertical;
+}
+
+/* Top Brand Bar — height: 1 without border so text isn't clipped */
+#app-topbar {
+    height: 1;
+    background: $panel;
+    padding: 0 2;
+    align: left middle;
+}
+
+#topbar-brand {
+    width: auto;
+    text-style: bold;
+    color: $primary;
+    margin-right: 2;
+}
+
+#topbar-tagline {
+    width: auto;
+    color: $text-muted;
+}
+
+/* Main Bento Canvas */
+#bento-canvas {
+    height: 1fr;
+    padding: 1 2 0 2;
+    overflow-y: auto;
+}
+
+#top-bento-row {
+    height: auto;
+    margin-bottom: 1;
+}
+
+#timer-card {
+    width: 58fr;
+    height: auto;
+    margin-right: 1;
+}
+
+#right-bento-col {
+    width: 42fr;
+    height: auto;
+}
+
+#streaks-card {
+    height: auto;
+    margin-bottom: 1;
+}
+
+#subjects-card {
+    height: auto;
+}
+
+#countdown-card {
+    height: auto;
+    margin-top: 1;
+}
+
+#heatmap-card {
+    height: auto;
+    min-height: 13;
+}
+
+/* Bento Cards */
+.bento-card {
+    background: $surface;
+    border: round $card-border;
+    padding: 0 2;
+}
+
+.bento-card:focus-within {
+    border: round $primary;
+}
+
+.card-header-row {
+    height: 1;
+    margin-top: 0;
+    margin-bottom: 1;
+    align: left middle;
+}
+
+.card-title {
+    width: auto;
+    text-style: bold;
+    color: $foreground;
+    margin-right: 1;
+}
+
+.flex-spacer {
+    width: 1fr;
+}
+
+/* Sleek Pill, Segmented, and CTA Buttons */
+Button {
+    height: 1;
+    min-width: 3;
+    border: none;
+    padding: 0 1;
+    background: $panel;
+    color: $text-secondary;
+}
+
+Button:hover {
+    background: $boost;
+    color: $foreground;
+}
+
+Button:focus {
+    text-style: bold underline;
+}
+
+.seg-btn {
+    margin-right: 1;
+}
+
+.seg-btn.-active {
+    background: $primary;
+    color: $background;
+    text-style: bold;
+}
+
+.seg-btn.-active-break {
+    background: $success;
+    color: $background;
+    text-style: bold;
+}
+
+.pill-btn {
+    background: $panel;
+    color: $text-secondary;
+    margin-left: 1;
+}
+
+.pill-btn.-active {
+    background: $primary;
+    color: $background;
+    text-style: bold;
+}
+
+.icon-btn {
+    min-width: 3;
+    padding: 0 1;
+    margin-left: 1;
+    background: $panel;
+    color: $text-secondary;
+}
+
+.preset-btn {
+    margin-right: 1;
+    background: $panel;
+    color: $text-secondary;
+}
+
+.preset-btn.-active {
+    background: $boost;
+    color: $primary;
+    text-style: bold;
+}
+
+.primary-cta {
+    background: $primary;
+    color: $background;
+    text-style: bold;
+    padding: 0 2;
+    margin-right: 1;
+}
+
+.primary-cta:hover {
+    background: $secondary;
+    color: $background;
+}
+
+.secondary-cta {
+    background: $boost;
+    color: $foreground;
+    text-style: bold;
+    padding: 0 2;
+    margin-right: 1;
+}
+
+.ghost-cta {
+    background: $panel;
+    color: $text-secondary;
+    padding: 0 2;
+    margin-right: 1;
+}
+
+.danger-mini-btn {
+    background: $panel;
+    color: $error;
+    min-width: 5;
+}
+
+.danger-mini-btn:hover {
+    background: $error;
+    color: $background;
+}
+
+/* Timer Card Internals */
+#timer-style-group {
+    width: auto;
+    height: 1;
+}
+
+#timer-phase-row, #timer-reverse-row {
+    height: 1;
+    margin-bottom: 1;
+    align: left middle;
+}
+
+#timer-cycle-badge, #reverse-earned-badge, #reverse-hint-badge {
+    width: auto;
+}
+
+#timer-status-badge {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+#timer-clock-wrap {
+    width: 100%;
+    height: auto;
+    align: center middle;
+    margin-bottom: 1;
+}
+
+#timer-clock {
+    width: auto;
+    text-align: left;
+}
+
+#timer-subject-row {
+    height: 1;
+    align: center middle;
+    margin-bottom: 1;
+}
+
+#timer-subject-btn {
+    margin-left: 0;
+    padding: 0 2;
+}
+
+#timer-progress-row {
+    width: 100%;
+    text-align: center;
+}
+
+#timer-bento-row {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 1;
+}
+
+#timer-presets-row {
+    height: 1;
+    align: center middle;
+    margin-bottom: 1;
+}
+
+#timer-actions-row {
+    height: 1;
+    align: center middle;
+    margin-bottom: 0;
+}
+
+/* Right Column Internals */
+#streak-hero-row {
+    margin-bottom: 1;
+}
+
+#streak-goal-label {
+    margin-bottom: 0;
+}
+
+#streak-goal-bar {
+    margin-bottom: 1;
+}
+
+#streak-meta-row {
+    margin-bottom: 1;
+}
+
+#subjects-list {
+    height: auto;
+    max-height: 6;
+    margin-bottom: 1;
+}
+
+.subject-row-btn {
+    width: 100%;
+    text-align: left;
+    content-align: left middle;
+    background: transparent;
+    color: $foreground;
+    padding: 0 1;
+}
+
+.subject-row-btn:hover {
+    background: $panel;
+}
+
+.subject-row-btn.-active {
+    background: $boost;
+    text-style: bold;
+}
+
+#countdown-body {
+    margin-bottom: 1;
+}
+
+/* Heatmap Card Internals */
+#hm-weeks-group {
+    width: auto;
+    height: 1;
+    margin-right: 1;
+}
+
+#hm-legend {
+    width: auto;
+}
+
+#hm-grid {
+    width: 100%;
+    height: 8;
+    margin-bottom: 0;
+}
+
+#hm-grid:focus {
+    background: $surface;
+}
+
+#hm-inspector-row {
+    height: 1;
+    background: $panel;
+    padding: 0 1;
+    margin-top: 1;
+    margin-bottom: 0;
+    align: left middle;
+}
+
+#hm-inspector-text {
+    width: 1fr;
+}
+
+#hm-inspector-actions {
+    width: auto;
+    height: 1;
+}
+
+/* Bottom Footer Strip */
+#app-footer {
+    height: 1;
+    background: $panel;
+    padding: 0 2;
+    color: $text-muted;
+    align: left middle;
+}
+
+/* Zen Fullscreen Screen */
+ZenScreen {
+    background: $background;
+}
+
+#zen-middle {
+    width: 100%;
+    height: 100%;
+}
+
+#zen-container {
+    width: 64;
+    height: auto;
+    background: $surface;
+    border: round $primary;
+    padding: 2 4;
+    align: center middle;
+}
+
+#zen-status {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 2;
+}
+
+#zen-clock-wrap {
+    width: 100%;
+    height: auto;
+    align: center middle;
+    margin-bottom: 2;
+}
+
+#zen-clock {
+    width: auto;
+    text-align: left;
+}
+
+#zen-subject {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 1;
+}
+
+#zen-progress {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 2;
+}
+
+#zen-actions {
+    height: 1;
+    align: center middle;
+}
+
+/* Modals */
+ModalScreen {
+    align: center middle;
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.modal-dialog {
+    width: 74;
+    max-width: 94%;
+    max-height: 92%;
+    background: $surface;
+    border: round $primary;
+    padding: 1 2;
+}
+
+.modal-wide {
+    width: 120;
+}
+
+.modal-header {
+    height: 1;
+    margin-bottom: 0;
+    align: left middle;
+}
+
+.modal-title {
+    width: auto;
+    text-style: bold;
+    color: $primary;
+    margin-right: 2;
+}
+
+.modal-subtitle {
+    width: 100%;
+    color: $text-muted;
+    margin-bottom: 1;
+}
+
+.section-label {
+    text-style: bold;
+    color: $text-secondary;
+    margin-top: 1;
+    margin-bottom: 0;
+}
+
+.section-header-row {
+    height: 1;
+    margin-top: 0;
+    margin-bottom: 1;
+    align: left middle;
+}
+
+.hint-label {
+    color: $text-muted;
+    margin-bottom: 1;
+}
+
+.form-grid {
+    grid-size: 2;
+    grid-columns: 24 1fr;
+    grid-gutter: 0 2;
+    height: auto;
+    margin-top: 1;
+    margin-bottom: 1;
+}
+
+.form-label {
+    color: $text-secondary;
+    content-align: left middle;
+    height: 1;
+}
+
+Input {
+    background: $panel;
+    border: none;
+    border-left: thick $card-border;
+    color: $foreground;
+    height: 1;
+    padding: 0 1;
+}
+
+Input:focus {
+    background: $boost;
+    border-left: thick $primary;
+}
+
+Select {
+    background: $panel;
+    color: $foreground;
+}
+
+.tier-row {
+    height: 1;
+    align: left middle;
+    margin-bottom: 0;
+}
+
+.tier-idx {
+    width: 8;
+    color: $text-muted;
+    content-align: left middle;
+    height: 1;
+}
+
+.tier-input {
+    width: 8;
+}
+
+.tier-sep {
+    width: auto;
+    padding: 0 1;
+    color: $text-muted;
+    content-align: center middle;
+    height: 1;
+}
+
+.switch-row {
+    height: 3;
+    align: left middle;
+    margin-top: 1;
+    margin-bottom: 1;
+}
+
+.switch-label {
+    width: auto;
+    margin-right: 1;
+    margin-left: 1;
+    color: $text-secondary;
+    content-align: left middle;
+    height: 3;
+}
+
+.form-error {
+    color: $error;
+    height: auto;
+    margin-bottom: 1;
+}
+
+.modal-footer {
+    height: 1;
+    align: right middle;
+    margin-top: 1;
+}
+
+#settings-scroll, #rhythm-scroll {
+    max-height: 36;
+}
+
+#sub-manage-list, #cd-list {
+    max-height: 8;
+    margin-bottom: 1;
+}
+
+.sub-panel {
+    width: 1fr;
+    background: $panel;
+    border: round $card-border-muted;
+    padding: 0 2 1 2;
+    margin: 0 1 1 0;
+    height: auto;
+}
+
+#ry-summary-strip {
+    background: $panel;
+    padding: 1 2;
+    margin-bottom: 1;
+}
+
+#ry-charts-row, #ry-bottom-row {
+    height: auto;
+}
+
+#ry-style-split {
+    margin-top: 1;
+}
+
+.history-row {
+    height: 1;
+    align: left middle;
+    margin-bottom: 0;
+}
+
+.history-item-text {
+    width: 1fr;
+}
+
+#sub-swatches {
+    height: 1;
+    align: left middle;
+}
+
+.swatch-btn {
+    min-width: 5;
+    margin-right: 1;
+}
+
+.swatch-btn.-active {
+    background: $boost;
+}
+
+.theme-choice-btn {
+    width: 100%;
+    text-align: left;
+    content-align: left middle;
+    margin-bottom: 1;
+    padding: 0 2;
+}
+
+.theme-choice-btn.-active {
+    background: $boost;
+    text-style: bold;
+}
+
+#help-body {
+    color: $foreground;
+    background: $panel;
+    padding: 1 2;
+}
