@@ -1,3 +1,5 @@
+![Bentotui — Terminal Pomodoro & Activity Heatmap](assets/banner.jpg)
+
 # Bentotui
 
 A Bentodoro-inspired Pomodoro timer TUI with customizable study hours, break durations, Reverse flow mode, Subject tracking, and an interactive local Activity Heatmap.
