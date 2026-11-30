@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import os
 import random
 import sqlite3
 from collections import defaultdict
@@ -24,11 +23,20 @@ from bentotui.models import (
 )
 
 
+def default_repo_root() -> Path:
+    """Return the repository root containing the tracked SQLite database."""
+    candidate = Path(__file__).resolve().parents[2]
+    if (candidate / ".git").exists() or (candidate / "pyproject.toml").is_file():
+        return candidate
+    cwd = Path.cwd()
+    if (cwd / ".git").exists() and (cwd / "pyproject.toml").is_file():
+        return cwd
+    return candidate
+
+
 def default_db_path() -> Path:
-    """Return the XDG data path for the local SQLite database."""
-    xdg_data = os.environ.get("XDG_DATA_HOME")
-    base = Path(xdg_data) if xdg_data else Path.home() / ".local" / "share"
-    return base / "bentodoro-tui" / "bentotui.db"
+    """Return the repository-local path for the SQLite database."""
+    return default_repo_root() / "data" / "bentotui.db"
 
 
 class SQLiteStore:

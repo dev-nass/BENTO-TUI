@@ -34,7 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--db",
         type=Path,
         default=None,
-        help="Custom SQLite database path (defaults to ~/.local/share/bentodoro-tui/bentotui.db).",
+        help="Custom SQLite database path (defaults to data/bentotui.db inside the repository).",
     )
     return parser
 

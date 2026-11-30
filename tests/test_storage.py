@@ -2,8 +2,17 @@
 
 from datetime import date, datetime, time, timedelta
 
+from pathlib import Path
+
 from bentotui.models import ReverseTier, TimerSettings
-from bentotui.storage import SQLiteStore
+from bentotui.storage import SQLiteStore, default_db_path, default_repo_root
+
+
+def test_default_db_path_inside_repo():
+    root = default_repo_root()
+    db_path = default_db_path()
+    assert db_path == root / "data" / "bentotui.db"
+    assert (root / "pyproject.toml").is_file()
 
 
 def test_settings_roundtrip():

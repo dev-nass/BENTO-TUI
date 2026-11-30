@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 
@@ -12,6 +13,7 @@ from textual.screen import ModalScreen
 from textual.widgets import Button, Input, Label, Select, Static
 
 from bentotui.duration import parse_duration_minutes
+from bentotui.git_sync import GitSyncResult, GitSyncStatus
 from bentotui.icons import get_icons
 from bentotui.models import CountdownItem, Subject
 from bentotui.themes import THEME_ORDER, THEMES, ThemePalette
@@ -381,7 +383,7 @@ class HelpModal(ModalScreen[None]):
                 "WORKSPACE & SETTINGS\n"
                 "  s / t / n / c  Settings · Themes · Subjects · Countdowns\n"
                 "  m              Mute / Unmute completion bell & notifications\n"
-                "  q              Quit cleanly\n",
+                "  q              Quit (prompts to sync & push DB changes to GitHub)\n",
                 id="help-body",
             )
             with Horizontal(classes="modal-footer"):
@@ -393,3 +395,98 @@ class HelpModal(ModalScreen[None]):
 
     def action_close(self) -> None:
         self.dismiss(None)
+
+
+class SyncExitModal(ModalScreen[str | None]):
+    """Confirm committing and pushing modified SQLite heatmap data before exiting."""
+
+    BINDINGS = [
+        ("y", "confirm_sync", "Sync & Push"),
+        ("n", "skip_sync", "Skip & Exit"),
+        ("escape", "cancel_exit", "Cancel"),
+    ]
+
+    def __init__(
+        self,
+        status: GitSyncStatus,
+        *,
+        on_sync: Callable[[], Awaitable[GitSyncResult]],
+    ) -> None:
+        super().__init__()
+        self.sync_status = status
+        self.on_sync = on_sync
+        self._syncing = False
+
+    def _change_description(self) -> str:
+        parts: list[str] = []
+        if self.sync_status.has_uncommitted_changes:
+            parts.append("uncommitted SQLite changes")
+        if self.sync_status.unpushed_commits > 0:
+            n = self.sync_status.unpushed_commits
+            parts.append(f"{n} unpushed commit{'s' if n != 1 else ''}")
+        return " & ".join(parts).capitalize() if parts else "Local changes detected"
+
+    def compose(self) -> ComposeResult:
+        icons = get_icons()
+        target = self.sync_status.remote_label or self.sync_status.branch or "origin"
+        with Vertical(id="sync-dialog", classes="modal-dialog"):
+            yield Static(f"{icons.bolt} UNSYNCED HEATMAP DATA", classes="modal-title")
+            yield Static(
+                "Your SQLite database has changes not yet pushed to your GitHub repository.",
+                classes="modal-subtitle",
+            )
+            yield Static(
+                f"Database : {self.sync_status.db_rel_path}\n"
+                f"Changes  : {self._change_description()}\n"
+                f"Target   : {target}",
+                id="sync-summary",
+            )
+            yield Static("", id="sync-progress")
+            yield Static("", id="sync-error", classes="form-error")
+            with Horizontal(classes="modal-footer"):
+                yield Button("Cancel [Esc]", id="sync-cancel-btn", classes="ghost-cta")
+                yield Button("Skip & Exit [n]", id="sync-skip-btn", classes="ghost-cta")
+                yield Button(f"{icons.check} Sync & Push [y]", id="sync-push-btn", classes="primary-cta")
+
+    def on_mount(self) -> None:
+        self.query_one("#sync-push-btn", Button).focus()
+
+    def _set_busy(self, busy: bool) -> None:
+        self._syncing = busy
+        for bid in ("#sync-cancel-btn", "#sync-skip-btn", "#sync-push-btn"):
+            self.query_one(bid, Button).disabled = busy
+
+    async def _run_sync(self) -> None:
+        if self._syncing:
+            return
+        self._set_busy(True)
+        self.query_one("#sync-error", Static).update("")
+        self.query_one("#sync-progress", Static).update("Committing and pushing heatmap database...")
+        result = await self.on_sync()
+        if result.ok:
+            self.dismiss("synced")
+            return
+        self.query_one("#sync-progress", Static).update("")
+        self.query_one("#sync-error", Static).update(f"! {result.message}")
+        self._set_busy(False)
+        self.query_one("#sync-push-btn", Button).focus()
+
+    async def on_button_pressed(self, event: Button.Pressed) -> None:
+        bid = event.button.id or ""
+        if bid == "sync-push-btn":
+            await self._run_sync()
+        elif bid == "sync-skip-btn" and not self._syncing:
+            self.dismiss("skip")
+        elif bid == "sync-cancel-btn" and not self._syncing:
+            self.dismiss(None)
+
+    async def action_confirm_sync(self) -> None:
+        await self._run_sync()
+
+    def action_skip_sync(self) -> None:
+        if not self._syncing:
+            self.dismiss("skip")
+
+    def action_cancel_exit(self) -> None:
+        if not self._syncing:
+            self.dismiss(None)

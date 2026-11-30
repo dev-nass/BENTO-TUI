@@ -631,8 +631,18 @@ Select {
     text-style: bold;
 }
 
-#help-body {
+#help-body, #sync-summary {
     color: $foreground;
     background: $panel;
     padding: 1 2;
+}
+
+#sync-summary {
+    margin-bottom: 1;
+}
+
+#sync-progress {
+    color: $primary;
+    height: auto;
+    margin-bottom: 0;
 }

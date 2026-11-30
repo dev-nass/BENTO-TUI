@@ -8,3 +8,6 @@ build/
 .DS_Store
 *.svg
 *.png
+*.db-journal
+*.db-wal
+*.db-shm

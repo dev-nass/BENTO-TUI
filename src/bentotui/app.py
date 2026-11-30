@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -13,6 +14,7 @@ from textual.widgets import Button, Static
 
 from bentotui.alerts import send_completion_alert
 from bentotui.duration import compute_earned_break, format_clock, format_human_minutes
+from bentotui.git_sync import GitSyncResult, inspect_db_sync_status, sync_db_to_remote
 from bentotui.icons import get_icons, set_ascii_mode
 from bentotui.models import Subject, TimerSettings
 from bentotui.screens.modals import (
@@ -21,6 +23,7 @@ from bentotui.screens.modals import (
     ManualLogModal,
     ManualLogPayload,
     SubjectModal,
+    SyncExitModal,
     ThemeModal,
 )
 from bentotui.screens.rhythm_screen import RhythmScreen
@@ -665,6 +668,34 @@ class BentoTuiApp(App[None]):
 
     def action_open_help(self) -> None:
         self.push_screen(HelpModal())
+
+    def _prepare_db_for_git(self) -> None:
+        """Flush SQLite transactions and checkpoints to disk before Git inspection."""
+        if self.store.conn.in_transaction:
+            self.store.conn.commit()
+        self.store.conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+
+    async def _run_git_sync(self) -> GitSyncResult:
+        self._prepare_db_for_git()
+        return await asyncio.to_thread(sync_db_to_remote, self.store.db_path)
+
+    async def action_quit(self) -> None:
+        if isinstance(self.screen, SyncExitModal):
+            return
+        if not self.demo_mode and str(self.store.db_path) != ":memory:":
+            self._prepare_db_for_git()
+            status = await asyncio.to_thread(inspect_db_sync_status, self.store.db_path)
+            if status.needs_sync:
+                def _after_sync(choice: str | None) -> None:
+                    if choice in ("synced", "skip"):
+                        self.exit()
+
+                self.push_screen(
+                    SyncExitModal(status, on_sync=self._run_git_sync),
+                    _after_sync,
+                )
+                return
+        self.exit()
 
     # ------------------------------------------------------------------
     # Message Handlers from Child Bento Cards
